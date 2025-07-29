@@ -12,4 +12,7 @@ app.get("/hello", (request, response) => {
   response.send("Hello World!");
 });
 
+const { newContact } = require("./src/home/new-contact");
+app.post("/new-contact", newContact);
+
 exports.api = functions.https.onRequest(app);
