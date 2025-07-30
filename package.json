@@ -1,0 +1,12 @@
+{
+  "name": "firebase",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "firebase emulators:start",
+    "deploy": "firebase deploy"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}
