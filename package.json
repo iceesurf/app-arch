@@ -4,7 +4,9 @@
   "main": "index.js",
   "scripts": {
     "dev": "firebase emulators:start",
-    "deploy": "firebase deploy"
+    "deploy": "firebase deploy",
+    "build:marketing": "cd apps/web && npm run build",
+    "deploy:marketing": "firebase deploy --only hosting:marketing"
   },
   "author": "",
   "license": "ISC",
