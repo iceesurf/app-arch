@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "dev": "firebase emulators:start",
+    "emulators": "firebase emulators:start ",
     "deploy": "firebase deploy",
     "build:marketing": "cd apps/web && npm run build",
     "deploy:marketing": "firebase deploy --only hosting:marketing"
