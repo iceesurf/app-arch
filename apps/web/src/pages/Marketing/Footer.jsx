@@ -1,5 +1,6 @@
 
 import React from 'react';
+import logoNxtai from '../../assets/logo-nxtai.png';
 
 const Footer = () => {
     return (
@@ -7,7 +8,7 @@ const Footer = () => {
             <div className="container">
                 <div className="footer-content">
                     <div className="footer-brand">
-                        <img src="logo-nxtai.png" alt="NXT.AI" className="footer-logo" />
+                        <img src={logoNxtai} alt="NXT.AI" className="footer-logo" />
                         <p>Transformando ideias em soluções digitais inovadoras.</p>
                     </div>
                     <div className="footer-links">

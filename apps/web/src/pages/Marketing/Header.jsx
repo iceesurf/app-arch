@@ -1,12 +1,13 @@
 
 import React from 'react';
+import logoNxtai from '../../assets/logo-nxtai.png';
 
 const Header = ({ openModal }) => {
     return (
         <header className="header">
             <nav className="nav">
                 <div className="nav-brand">
-                    <img src="logo-nxtai.png" alt="NXT.AI" className="logo" />
+                    <img src={logoNxtai} alt="NXT.AI" className="logo" />
                 </div>
                 <div className="nav-menu">
                     <a href="#home" className="nav-link">Home</a>
