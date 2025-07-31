@@ -16,7 +16,10 @@ app.get("/api/hello", (request, response) => {
 });
 
 const { newContact } = require("./src/home/new-contact");
+const { registerUser } = require("./src/auth/register-user");
 app.post("/api/new-contact", newContact);
+
+exports.registerUser = registerUser;
 
 // app.all('*', (req, res) => {
 //   console.log(`DEBUG: req.path = ${req.path}, req.originalUrl = ${req.originalUrl}`);
