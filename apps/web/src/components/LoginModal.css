@@ -1,0 +1,163 @@
+/* Using variables from style.css */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  z-index: 2000; /* Increased z-index to ensure it's on top */
+  padding: 20px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.modal-content {
+  background: var(--dark-bg);
+  padding: 32px 40px;
+  border-radius: var(--border-radius);
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  box-shadow: var(--shadow-heavy);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 5% auto; /* Position modal 5% from the top and centered horizontally */
+  max-height: 90vh;
+}
+
+.modal-close-button {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+.modal-close-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--text-light);
+}
+
+.modal-content h2 {
+  color: var(--text-light);
+  margin: 0 0 28px 0;
+  font-size: 24px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  background: var(--darker-bg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--border-radius);
+  color: var(--text-light);
+  font-size: 15px;
+  transition: var(--transition);
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--primary-purple);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+
+.submit-button {
+  width: 100%;
+  padding: 14px;
+  background: var(--gradient-1);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: var(--transition);
+}
+
+.submit-button:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+}
+
+.submit-button:active {
+  transform: scale(0.99);
+}
+
+.submit-button:disabled {
+  background: rgba(139, 92, 246, 0.4);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.submit-button i {
+  margin-right: 8px;
+}
+
+.forgot-password-link {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  color: var(--primary-purple);
+  text-decoration: none;
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+.forgot-password-link:hover {
+  color: var(--text-light);
+  text-decoration: underline;
+}
+
+.error-message {
+  color: #ff5c5c; /* A slightly brighter red for dark backgrounds */
+  font-size: 13px;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .modal-content {
+    padding: 24px 20px;
+    margin: 0 16px;
+  }
+
+  .modal-content h2 {
+    font-size: 20px;
+    margin-bottom: 24px;
+  }
+
+  .form-group input,
+  .submit-button {
+    padding: 12px 14px;
+  }
+}

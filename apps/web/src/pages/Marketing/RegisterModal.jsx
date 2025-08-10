@@ -1,16 +1,18 @@
 
 import React, { useState } from 'react';
 import { httpsCallable } from 'firebase/functions';
-import { app, functions } from '../../firebase'; // Import the initialized app and functions
+import { functions } from '../../firebase';
+import '../../components/LoginModal.css'; // Reusing the new dark theme styles
 
-const RegisterModal = ({ modal, closeModal, switchModal }) => {
+const RegisterModal = ({ isOpen, onClose, onSwitchToLogin }) => {
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
     const [error, setError] = useState(null);
+    const [isLoading, setIsLoading] = useState(false);
 
-    if (modal !== 'registerModal') {
+    if (!isOpen) {
         return null;
     }
 
@@ -23,69 +25,70 @@ const RegisterModal = ({ modal, closeModal, switchModal }) => {
             return;
         }
 
+        setIsLoading(true);
         try {
             const registerUser = httpsCallable(functions, 'registerUser');
-            
-            console.log("Dados enviados para registerUser:", { email, password, displayName: name });
             await registerUser({ email, password, displayName: name });
-            alert("Usuário cadastrado com sucesso!");
-            closeModal();
+            alert("Usuário cadastrado com sucesso! Por favor, faça o login.");
+            onSwitchToLogin(); // Switch to login modal on success
         } catch (err) {
             console.error("Erro ao cadastrar usuário:", err);
             setError(err.message);
+        } finally {
+            setIsLoading(false);
         }
     };
 
     return (
-        <div id="registerModal" className="modal" style={{ display: 'block' }}>
+        <div className="modal-overlay">
             <div className="modal-content">
-                <div className="modal-header">
-                    <h3>Cadastro</h3>
-                    <span className="close" onClick={closeModal}>&times;</span>
-                </div>
-                <form className="modal-form" onSubmit={handleSubmit}>
+                <button onClick={onClose} className="modal-close-button">X</button>
+                <h2>Cadastro</h2>
+                {error && <p className="error-message" aria-live="polite">{error}</p>}
+                <form onSubmit={handleSubmit}>
                     <div className="form-group">
+                        <label htmlFor="registerName">Nome Completo</label>
                         <input 
                             type="text" 
                             id="registerName" 
-                            placeholder="Nome Completo" 
                             required 
                             value={name}
                             onChange={(e) => setName(e.target.value)}
                         />
                     </div>
                     <div className="form-group">
+                        <label htmlFor="registerEmail">Email</label>
                         <input 
                             type="email" 
                             id="registerEmail" 
-                            placeholder="Email" 
                             required 
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                         />
                     </div>
                     <div className="form-group">
+                        <label htmlFor="registerPassword">Senha</label>
                         <input 
                             type="password" 
                             id="registerPassword" 
-                            placeholder="Senha" 
                             required 
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                         />
                     </div>
                     <div className="form-group">
+                        <label htmlFor="confirmPassword">Confirmar Senha</label>
                         <input 
                             type="password" 
                             id="confirmPassword" 
-                            placeholder="Confirmar Senha" 
                             required 
                             value={confirmPassword}
                             onChange={(e) => setConfirmPassword(e.target.value)}
                         />
                     </div>
-                    {error && <p style={{ color: 'red', textAlign: 'center' }}>{error}</p>}
-                    <button type="submit" className="btn-modal">Cadastrar</button>
+                    <button type="submit" className="submit-button" disabled={isLoading}>
+                        {isLoading ? <i className="fas fa-spinner fa-spin"></i> : 'Cadastrar'}
+                    </button>
                 </form>
             </div>
         </div>

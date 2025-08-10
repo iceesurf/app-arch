@@ -1,8 +1,13 @@
 
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import logoNxtai from '../../assets/logo-nxtai.png';
+import { useAuth } from '../../contexts/AuthContext';
 
-const Header = ({ openModal }) => {
+const Header = ({ openLoginModal, openRegisterModal }) => {
+    const { isAuthenticated } = useAuth();
+    const navigate = useNavigate();
+
     return (
         <header className="header">
             <nav className="nav">
@@ -14,8 +19,14 @@ const Header = ({ openModal }) => {
                     <a href="#services" className="nav-link">Serviços</a>
                     <a href="#about" className="nav-link">Sobre</a>
                     <a href="#contact" className="nav-link">Contato</a>
-                    <a href="http://127.0.0.1:5001/challenge-2024-417814/us-central1/web" className="btn-login">Login</a>
-                    <button className="btn-register" onClick={() => openModal('registerModal')}>Cadastrar</button>
+                    {isAuthenticated ? (
+                        <button className="btn-register" onClick={() => navigate('/dashboard')}>Dashboard</button>
+                    ) : (
+                        <>
+                            <button className="btn-login" onClick={openLoginModal}>Login</button>
+                            <button className="btn-register" onClick={openRegisterModal}>Cadastrar</button>
+                        </>
+                    )}
                 </div>
                 <div className="mobile-menu-toggle">
                     <i className="fas fa-bars"></i>
